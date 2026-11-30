@@ -1,0 +1,26 @@
+{
+    "servers": {
+        "nextcloud-deck-mcp-server": {
+            "type": "stdio",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/dist/server-stdio.js"
+            ],
+            "env": {
+                "NEXTCLOUD_BASE_URL": "https://your.nextcloud.tld",
+                "NEXTCLOUD_USER": "your-username",
+                "NEXTCLOUD_APP_PASSWORD": "${input:nextcloud-app-pass}",
+                "MCP_DECK_BACKUP_DIR": "${workspaceFolder}/deck"
+            },
+            // "envFile": "${workspaceFolder}/.env"
+        }
+    },
+    "inputs": [
+        {
+            "id": "nextcloud-app-pass",
+            "type": "promptString",
+            "description": "Nextcloud app password",
+            "password": true
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "mcp-deck",
+  "version": "0.1.0",
+  "author": "O_l_i_v_e_r__C_h_u",
+  "type": "module",
+  "description": "Minimal MCP server exposing Nextcloud Deck tools",
+  "license": "MIT",
+  "main": "dist/src/server-stdio.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/server-stdio.js",
+    "start:stdio": "node dist/src/server-stdio.js",
+    "stop": "stop-mcp.sh",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.2.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.30",
+    "typescript": "^5.8.2",
+    "vitest": "^4.0.18"
+  }
+}
